@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Happy Birthday Samie 🎂</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Quicksand', sans-serif;
+    }
+
+    body {
+      overflow: hidden;
+      background: #f8c8dc;
+    }
+
+    .page {
+      position: absolute;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 1s ease;
+    }
+
+    .page.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    /* ---------- PAGE 1 ---------- */
+    #page1 {
+      background: #f6c1d3;
+    }
+
+    .envelope {
+      font-size: 120px;
+      cursor: pointer;
+      transition: transform 0.6s ease;
+    }
+
+    .envelope:hover {
+      transform: scale(1.1);
+    }
+
+    .envelope-text {
+      margin-top: 20px;
+      font-size: 20px;
+      color: #5a2a4a;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    /* ---------- PAGE 2 ---------- */
+    #page2 {
+      background: linear-gradient(135deg, #f8c8dc, #d6b4e2);
+    }
+
+    .sparkles {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(#ffffff55 1px, transparent 1px);
+      background-size: 40px 40px;
+      animation: sparkleMove 20s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes sparkleMove {
+      from { background-position: 0 0; }
+      to { background-position: 400px 400px; }
+    }
+
+    .birthday-text {
+      text-align: center;
+      color: #4a1d3b;
+      z-index: 1;
+    }
+
+    .birthday-text h1 {
+      font-size: 48px;
+      margin-bottom: 15px;
+    }
+
+    .birthday-text p {
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .gift-area {
+      position: absolute;
+      bottom: 20%;
+      left: 15%;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      z-index: 1;
+    }
+
+    .gift-btn {
+      background: #ff4d6d;
+      color: white;
+      border: none;
+      padding: 14px 26px;
+      border-radius: 999px;
+      font-size: 18px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease;
+    }
+
+    .gift-btn:hover {
+      transform: scale(1.05);
+    }
+
+    .gift-text {
+      margin-top: 10px;
+      font-size: 16px;
+      color: #4a1d3b;
+    }
+
+    /* ---------- PAGE 3 ---------- */
+    #page3 {
+      background: #ffd6e8;
+    }
+
+    .cake {
+      font-size: 130px;
+      animation: floatCake 3s ease-in-out infinite;
+    }
+
+    @keyframes floatCake {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    .final-text {
+      margin-top: 20px;
+      font-size: 42px;
+      color: #5a2a4a;
+      text-shadow: 0 4px 10px rgba(0,0,0,0.15);
+      text-align: center;
+    }
+
+    .from-text {
+      position: absolute;
+      bottom: 40px;
+      font-size: 16px;
+      color: #5a2a4a;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- MUSIC -->
+  <audio id="bgm" autoplay loop>
+    <source src="drowning-love-chasing-kou.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- PAGE 1 -->
+  <div class="page active" id="page1">
+    <div class="envelope" onclick="goToPage(2)">💌</div>
+    <div class="envelope-text">psst... open this cutu 😛</div>
+  </div>
+
+  <!-- PAGE 2 -->
+  <div class="page" id="page2">
+    <div class="sparkles"></div>
+
+    <div class="birthday-text">
+      <div style="font-size:30px;">🎉🎂🎈🥳</div>
+      <h1>happy birthday samie</h1>
+      <p>hope your day is full of laughs, cakes and zero exam stress</p>
+      <p>enjoy your day to the fullest and dc about the exams okay</p>
+    </div>
+
+    <div class="gift-area">
+      <button class="gift-btn" onclick="goToPage(3)">tap tap 🎁</button>
+      <div class="gift-text">now click this button to reveal something</div>
+    </div>
+  </div>
+
+  <!-- PAGE 3 -->
+  <div class="page" id="page3">
+    <div class="cake">🎂</div>
+    <div class="final-text">HAPPYYYY BIRTHDAYYYY CUTUU 😝</div>
+    <div class="from-text">Enjoy your day to the fullest bbu 😝</div>
+  </div>
+
+  <script>
+    function goToPage(pageNumber) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(`page${pageNumber}`).classList.add('active');
+
+      const music = document.getElementById('bgm');
+      if (music.paused) {
+        music.play();
+      }
+    }
+  </script>
+
+</body>
+</html>
